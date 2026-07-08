@@ -143,12 +143,14 @@
         background: linear-gradient(135deg, #fff, #fef2f2);
       }
 
-      .embed-frame iframe {
+      .embed-frame iframe,
+      .embed-frame video {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         border: 0;
+        object-fit: cover;
       }
 
       .actions {
@@ -322,14 +324,19 @@
 
           <div class="embed-shell">
             <div class="embed-frame">
-              <iframe
-                loading="eager"
-                src="https://www.canva.com/design/DAHOrdsJcSE/ds-Fx96tyOL5WEFq1p6YXQ/watch?embed&autoplay=1&mute=1"
-                allowfullscreen="allowfullscreen"
-                allow="autoplay; fullscreen"
-                title="Invitación animada"
-                id="canva-embed"
-              ></iframe>
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="auto"
+                aria-label="Invitación animada"
+                id="invite-video"
+              >
+                <source src="Video/TE INVITO A MI FIESTA.mp4" type="video/mp4" />
+                Tu navegador no soporta video HTML5.
+              </video>
             </div>
           </div>
 
@@ -380,6 +387,30 @@
         </div>
       </section>
     </main>
+
+    <script>
+      const inviteVideo = document.getElementById("invite-video");
+
+      async function startVideoBestEffort() {
+        if (!inviteVideo) {
+          return;
+        }
+
+        try {
+          inviteVideo.muted = false;
+          inviteVideo.volume = 1;
+          await inviteVideo.play();
+        } catch (_error) {
+          // Fallback para navegadores que bloquean autoplay con sonido.
+          inviteVideo.muted = true;
+          await inviteVideo.play().catch(() => {
+            // Si también falla en mute, el usuario podrá iniciarlo manualmente con controles.
+          });
+        }
+      }
+
+      startVideoBestEffort();
+    </script>
 
   </body>
 </html>
