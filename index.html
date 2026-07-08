@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Te invito a mi fiesta</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-1: #edf7f9;
+        --bg-2: #dceff2;
+        --bg-3: #c8e5ea;
+        --surface: rgba(255, 255, 255, 0.78);
+        --surface-strong: rgba(255, 255, 255, 0.92);
+        --text: #3f2a20;
+        --muted: #72594d;
+        --accent: #44A8BE;
+        --accent-2: #2f7f92;
+        --whatsapp: #25d366;
+        --whatsapp-deep: #128c4a;
+        --shadow: 0 24px 80px rgba(83, 43, 32, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(68, 168, 190, 0.18), transparent 32%),
+          radial-gradient(circle at top right, rgba(37, 211, 102, 0.14), transparent 28%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2) 52%, var(--bg-3));
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .page {
+        width: min(1100px, 100%);
+      }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.76));
+        box-shadow:
+          0 26px 90px rgba(47, 127, 146, 0.16),
+          0 8px 24px rgba(47, 127, 146, 0.08);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.55);
+      }
+
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      .card::before {
+        width: 240px;
+        height: 240px;
+        right: -80px;
+        top: -100px;
+        background: rgba(68, 168, 190, 0.14);
+      }
+
+      .card::after {
+        width: 180px;
+        height: 180px;
+        left: -60px;
+        bottom: -70px;
+        background: rgba(37, 211, 102, 0.08);
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 22px;
+        padding: 26px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 14px;
+        padding: 16px 8px 4px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 0.82rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 4.4rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        color: var(--accent);
+      }
+
+      .hero::after {
+        content: "";
+        width: min(180px, 30vw);
+        height: 4px;
+        margin: 0 auto;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, rgba(68, 168, 190, 0.85), transparent);
+      }
+
+      .embed-shell {
+        background: var(--surface-strong);
+        border-radius: 26px;
+        padding: 14px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.75),
+          0 12px 30px rgba(47, 127, 146, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+      }
+
+      .embed-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 18px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fff, #fef2f2);
+      }
+
+      .embed-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .action-card {
+        display: grid;
+        gap: 12px;
+        padding: 20px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.8));
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow:
+          0 18px 40px rgba(47, 127, 146, 0.09),
+          inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        border-left: 5px solid rgba(68, 168, 190, 0.75);
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      }
+
+      .action-card.location-card {
+        border-left-color: rgba(193, 73, 72, 0.8);
+      }
+
+      .action-card.whatsapp-card {
+        border-left-color: rgba(37, 211, 102, 0.85);
+      }
+
+      .action-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .action-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        background: linear-gradient(135deg, rgba(68, 168, 190, 0.16), rgba(127, 202, 214, 0.24));
+        color: var(--accent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      }
+
+      .action-card.location-card .action-icon {
+        background: linear-gradient(135deg, rgba(193, 73, 72, 0.16), rgba(224, 112, 112, 0.2));
+        color: #c14948;
+      }
+
+      .action-card.whatsapp-card .action-icon {
+        background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(18, 140, 74, 0.16));
+        color: var(--whatsapp);
+      }
+
+      .action-icon svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+
+      .action-card:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 22px 46px rgba(47, 127, 146, 0.12),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      }
+
+      .action-title {
+        margin: 0;
+        font-size: 1.03rem;
+        font-weight: 700;
+      }
+
+      .action-copy {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 0.96rem;
+      }
+
+      .action-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), #68c3d5);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 12px 24px rgba(68, 168, 190, 0.24);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .action-link.location-link {
+        background: linear-gradient(135deg, #c14948, #e07070);
+        box-shadow: 0 12px 24px rgba(193, 73, 72, 0.24);
+      }
+
+      .action-link.whatsapp-link {
+        background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-deep));
+        box-shadow: 0 12px 24px rgba(37, 211, 102, 0.24);
+      }
+
+      .action-link:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 28px rgba(37, 211, 102, 0.24);
+      }
+
+      .action-link.location-link:hover {
+        box-shadow: 0 16px 28px rgba(193, 73, 72, 0.26);
+      }
+
+      .action-link.whatsapp-link:hover {
+        box-shadow: 0 16px 28px rgba(37, 211, 102, 0.24);
+      }
+
+      .action-link:focus-visible {
+        outline: 3px solid rgba(37, 211, 102, 0.26);
+        outline-offset: 3px;
+      }
+
+      .action-link.location-link:focus-visible {
+        outline-color: rgba(193, 73, 72, 0.28);
+      }
+
+      .action-link.whatsapp-link:focus-visible {
+        outline-color: rgba(37, 211, 102, 0.28);
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 14px;
+        }
+
+        .content {
+          padding: 18px;
+        }
+
+        .embed-shell {
+          padding: 10px;
+        }
+
+        .hero {
+          padding-top: 10px;
+        }
+
+        .actions {
+          grid-template-columns: 1fr;
+        }
+
+        .action-link {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="content">
+          <header class="hero">
+            <p class="eyebrow">Invitación especial</p>
+            <h1>Te invito a mi fiesta</h1>
+          </header>
+
+          <div class="embed-shell">
+            <div class="embed-frame">
+              <iframe
+                loading="eager"
+                src="https://www.canva.com/design/DAHOrdsJcSE/ds-Fx96tyOL5WEFq1p6YXQ/watch?embed&autoplay=1&mute=1"
+                allowfullscreen="allowfullscreen"
+                allow="autoplay; fullscreen"
+                title="Invitación animada"
+                id="canva-embed"
+              ></iframe>
+            </div>
+          </div>
+
+          <section class="actions" aria-label="Acciones de invitación">
+            <article class="action-card location-card">
+              <div class="action-top">
+                <div class="action-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 13.5C13.3807 13.5 14.5 12.3807 14.5 11C14.5 9.61929 13.3807 8.5 12 8.5C10.6193 8.5 9.5 9.61929 9.5 11C9.5 12.3807 10.6193 13.5 12 13.5Z" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M12 21C12 21 18 16.2 18 11C18 7.68629 15.3137 5 12 5C8.68629 5 6 7.68629 6 11C6 16.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h2 class="action-title">Ubicación</h2>
+              </div>
+              <p class="action-copy">Abre el mapa para llegar directo al lugar de la celebración.</p>
+              <a
+                class="action-link location-link"
+                href="https://maps.app.goo.gl/ccEkh2pyQyzzMwr38"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver en Maps
+              </a>
+            </article>
+
+            <article class="action-card whatsapp-card">
+              <div class="action-top">
+                <div class="action-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M21 12.5C21 16.6421 17.6421 20 13.5 20H12.2C11.0525 20 9.98615 19.6871 9.07659 19.1432L5 20L5.89682 16.8227C5.33331 15.8764 5 14.764 5 13.6V12.5C5 8.35786 8.35786 5 12.5 5C16.6421 5 21 8.35786 21 12.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.3 10.1C9.4 11.3 10.8 13.2 12.2 14.2C13.6 15.2 15.7 15.9 16.9 15.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M12.5 9.2L13.1 10.6L14.6 10.7L13.5 11.7L13.8 13.2L12.5 12.5L11.2 13.2L11.5 11.7L10.4 10.7L11.9 10.6L12.5 9.2Z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h2 class="action-title">Confirmación</h2>
+              </div>
+              <p class="action-copy">Confirma tu asistencia por WhatsApp con un solo toque.</p>
+              <a
+                class="action-link whatsapp-link"
+                href="https://api.whatsapp.com/send?phone=593992988835&text=%C2%A1Sii%C3%AD!%20Qu%C3%A9%20alegr%C3%ADa%20que%20vengas%20a%20celebrar%20conmigo%20un%20a%C3%B1o%20m%C3%A1s%20de%20vida.%20%F0%9F%A5%B3%F0%9F%8E%82%0ATu%20cupo%20ya%20est%C3%A1%20s%C3%BAper%20confirmado.%20"
+                target="_blank"
+                rel="noopener"
+              >
+                Confirmar aquí
+              </a>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
